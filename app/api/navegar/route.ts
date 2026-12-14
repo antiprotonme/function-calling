@@ -3,6 +3,12 @@ import { GoogleGenAI, Type } from '@google/genai';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+const MODELOS_CASCADA = [
+  'gemini-4-hydrogen',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+];
+
 const herramientaNavegacion = {
   functionDeclarations: [
     {
@@ -44,8 +50,6 @@ REGLAS ESTRICTAS (OBLIGATORIAS):
 4. TEMAS FUERA DE ALCANCE: Si el usuario pregunta o pide cualquier otra cosa que NO esté relacionada con este sitio web, la empresa, sus productos, servicios, precios o contacto (por ejemplo: cultura general, programación, matemáticas, recetas, noticias, consejos personales, redacción externa, chistes, etc.), NO respondas a su petición. Responde únicamente con un mensaje breve y amable indicando que solo eres el asistente de la página para ayudarle a encontrar lo que necesita aquí (por ejemplo: productos, precios o contacto).
 5. TONO: Responde siempre en español, de forma concisa, cordial y directa.`;
 
-const esperar = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
 function esErrorSaturacion(error: any): boolean {
   const status = error?.status ?? error?.code;
   const texto = String(error?.message || '').toLowerCase();
@@ -60,14 +64,14 @@ function esErrorSaturacion(error: any): boolean {
   );
 }
 
-async function consultarConReintento(mensaje: string) {
-  const esperasMs = [1200, 2400];
+async function consultarEnCascada(mensaje: string) {
   let ultimoError: any;
 
-  for (let intento = 0; intento <= esperasMs.length; intento++) {
+  for (let i = 0; i < MODELOS_CASCADA.length; i++) {
+    const modelo = MODELOS_CASCADA[i];
     try {
       return await ai.models.generateContent({
-        model: 'gemini-3.6-flash',
+        model: modelo,
         contents: mensaje,
         config: {
           temperature: 0.2,
@@ -77,8 +81,8 @@ async function consultarConReintento(mensaje: string) {
       });
     } catch (error: any) {
       ultimoError = error;
-      if (intento < esperasMs.length && esErrorSaturacion(error)) {
-        await esperar(esperasMs[intento]);
+      if (i < MODELOS_CASCADA.length - 1 && esErrorSaturacion(error)) {
+        console.warn(`Modelo ${modelo} saturado (429/503), saltando al siguiente...`);
         continue;
       }
       throw error;
@@ -106,7 +110,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const response = await consultarConReintento(mensaje);
+    const response = await consultarEnCascada(mensaje);
 
     if (response.functionCalls && response.functionCalls.length > 0) {
       const llamada = response.functionCalls[0];
