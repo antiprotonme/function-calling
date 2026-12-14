@@ -4,9 +4,9 @@ import { GoogleGenAI, Type } from '@google/genai';
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const MODELOS_CASCADA = [
-  'gemini-3.6-flash',
-  'gemini-3.8-flash',
   'gemini-4-hydrogen',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
 ];
 
 const herramientaNavegacion = {
@@ -95,8 +95,9 @@ async function consultarEnCascada(mensaje: string) {
 export async function POST(request: Request) {
   try {
     if (!process.env.GEMINI_API_KEY) {
+      console.error('Falta configurar GEMINI_API_KEY en las variables de entorno.');
       return NextResponse.json(
-        { error: 'Falta configurar GEMINI_API_KEY en las variables de entorno.' },
+        { error: 'Hay problemas de conexión, por favor usa el menú de la página.' },
         { status: 500 }
       );
     }
@@ -137,7 +138,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'El asistente está recibiendo muchas consultas en este momento. Por favor, inténtalo nuevamente en unos segundos o utiliza el menú tradicional arriba a la derecha.',
+            'Sistema saturado, consulta más tarde o usa el menú tradicional arriba a la derecha.',
         },
         { status: 503 }
       );
@@ -146,7 +147,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          'No pudimos procesar tu consulta en este momento. Inténtalo nuevamente o utiliza el menú tradicional arriba a la derecha.',
+          'Servidor no disponible, prueba más tarde o utiliza el menú tradicional arriba a la derecha.',
       },
       { status: 500 }
     );

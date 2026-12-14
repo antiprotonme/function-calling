@@ -28,7 +28,10 @@ export default function AsistenteNavegacion() {
       const data = await res.json();
 
       if (!res.ok) {
-        setRespuesta(data.error || 'Ocurrió un error.');
+        setRespuesta(
+          data.error ||
+            'Servidor no disponible, por favor utiliza el menú tradicional arriba a la derecha.'
+        );
         return;
       }
 
@@ -45,7 +48,7 @@ export default function AsistenteNavegacion() {
         setRespuesta(data.mensaje);
       }
     } catch {
-      setRespuesta('Error de conexión con el servidor.');
+      setRespuesta('Conexión inestable, sentimos los inconvenientes.');
     } finally {
       setCargando(false);
     }
