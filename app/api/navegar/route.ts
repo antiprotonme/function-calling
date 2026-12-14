@@ -4,9 +4,9 @@ import { GoogleGenAI, Type } from '@google/genai';
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const MODELOS_CASCADA = [
-  'gemini-4-hydrogen',
-  'gemini-3.8-flash',
   'gemini-3.6-flash',
+  'gemini-3.8-flash',
+  'gemini-4-hydrogen',
 ];
 
 const herramientaNavegacion = {
