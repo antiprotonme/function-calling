@@ -1,6 +1,8 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import AsistenteNavegacion from './components/AsistenteNavegacion';
+import MenuTradicional from './components/MenuTradicional';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -30,8 +32,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="es">
+      <body className={inter.className}>
+        <MenuTradicional />
+        <div className="min-h-screen pt-14 pb-48">{children}</div>
+        <AsistenteNavegacion />
+      </body>
     </html>
   );
 }

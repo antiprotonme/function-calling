@@ -1,5 +1,3 @@
-import AsistenteNavegacion from '../components/AsistenteNavegacion';
-
 export default function ContactoPage() {
   return (
     <main style={{ padding: '3rem 1rem', maxWidth: '800px', margin: '0 auto', fontFamily: 'system-ui, sans-serif' }}>
@@ -9,7 +7,6 @@ export default function ContactoPage() {
         <p><strong>Correo:</strong> soporte@tuempresa.com</p>
         <p><strong>Teléfono:</strong> +1 (555) 123-4567</p>
       </div>
-      <AsistenteNavegacion />
     </main>
   );
 }

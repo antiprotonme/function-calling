@@ -1,5 +1,3 @@
-import AsistenteNavegacion from '../components/AsistenteNavegacion';
-
 export default function PreciosPage() {
   return (
     <main style={{ padding: '3rem 1rem', maxWidth: '800px', margin: '0 auto', fontFamily: 'system-ui, sans-serif' }}>
@@ -9,7 +7,6 @@ export default function PreciosPage() {
         <li><strong>Plan Básico:</strong> $19 / mes</li>
         <li><strong>Plan Profesional:</strong> $49 / mes</li>
       </ul>
-      <AsistenteNavegacion />
     </main>
   );
 }

@@ -1,5 +1,3 @@
-import AsistenteNavegacion from '../components/AsistenteNavegacion';
-
 export default function ProductosPage() {
   return (
     <main style={{ padding: '3rem 1rem', maxWidth: '800px', margin: '0 auto', fontFamily: 'system-ui, sans-serif' }}>
@@ -9,7 +7,6 @@ export default function ProductosPage() {
         <li>Software de Automatización IA</li>
         <li>Consultoría Cloud</li>
       </ul>
-      <AsistenteNavegacion />
     </main>
   );
 }
